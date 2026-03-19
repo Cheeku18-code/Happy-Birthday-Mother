@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Mom ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffe6e6, #fff0f5);
+    text-align: center;
+}
+
+/* HEADER */
+.hero {
+    padding: 50px;
+    font-size: 30px;
+    font-weight: bold;
+    color: #ff4d6d;
+}
+
+/* CARD */
+.card {
+    background: white;
+    margin: 40px auto;
+    padding: 40px;
+    width: 60%;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    animation: fadeIn 1.5s ease;
+}
+
+/* INPUT */
+input {
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    width: 60%;
+}
+
+/* BUTTON */
+button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 12px;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #e63e5c;
+}
+
+/* MESSAGE */
+#message {
+    margin-top: 30px;
+    font-size: 18px;
+    min-height: 200px;
+    line-height: 1.6;
+}
+
+/* SMOOTH FADE */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+    💖 A Little Surprise For You 💖
+</div>
+
+<div class="card">
+    <p>Enter your name</p>
+    <input type="text" id="name" placeholder="Your name">
+    <br>
+    <button onclick="startSurprise()">Start 🎁</button>
+
+    <p id="message"></p>
+</div>
+
+<script>
+
+/* TYPEWRITER (fixed) */
+function typeWriter(text, i) {
+    let msg = document.getElementById("message");
+
+    if (i < text.length) {
+        if (text.substring(i, i + 4) === "<br>") {
+            msg.innerHTML += "<br>";
+            i += 4;
+        } else {
+            msg.innerHTML += text.charAt(i);
+            i++;
+        }
+        setTimeout(() => typeWriter(text, i), 25);
+    }
+}
+
+/* MAIN */
+function startSurprise() {
+    let name = document.getElementById("name").value.trim();
+
+    if (name === "") {
+        name = "Amma 💖";
+    }
+
+    name = name.charAt(0).toUpperCase() + name.slice(1);
+
+    document.getElementById("message").innerHTML = "";
+
+    let text = "Dear " + name + ",<br><br>" +
+
+    "Happy Birthday to the one person who somehow manages to be strict, caring, and emotional all at once.<br><br>" +
+
+    "You deserve a lifetime achievement award for raising us… because wow, that’s not easy.<br><br>" +
+
+    "We act like we don’t listen, but your words stay with us longer than anything else.<br><br>" +
+
+    "Thank you for the food, the care, the love, and yes… even the lectures.<br><br>" +
+
+    "We may not say it often, but we genuinely don’t know what we’d do without you.<br><br>" +
+
+    "We love you more than you love to roast us <br><br>" +
+
+    "This little page… is just a small part of how much you mean to us ";
+
+    typeWriter(text, 0);
+}
+
+</script>
+
+</body>
+</html>
